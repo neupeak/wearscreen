@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
+**English** | [简体中文](README_zh.md)
+
 `wearscreen` is a lightweight, NumPy/SciPy-only Python toolkit accompanying the manuscript:
 
 > **Separating signal from artefact in longitudinal wearable biomarkers through within-person screening**  
