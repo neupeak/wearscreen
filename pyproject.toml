@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wearscreen"
-version = "0.1.0"
+version = "1.0.0"
 description = "Six-step within-person association screening and measurement-context checks for longitudinal consumer wearable data"
 readme = "README.md"
 license = {text = "MIT"}

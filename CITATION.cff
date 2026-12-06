@@ -13,7 +13,7 @@ authors:
   - family-names: Zhu
     given-names: Zhongqun
     affiliation: "Department of Cardiothoracic Surgery, Shanghai Children's Medical Center, School of Medicine, Shanghai Jiao Tong University, Shanghai, China"
-version: 0.1.0
+version: 1.0.0
 date-released: "2026-12-06"
 license: MIT
 repository-code: "https://github.com/neupeak/wearscreen"
