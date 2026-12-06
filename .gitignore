@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store
+
+# Never commit raw personal health exports or intermediate binary caches
+export.xml
+apple_health_export/
+*.pkl
