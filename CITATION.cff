@@ -17,6 +17,11 @@ version: 1.0.0
 date-released: "2026-12-06"
 license: MIT
 repository-code: "https://github.com/neupeak/wearscreen"
+doi: "10.5281/zenodo.24893358"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24893357"
+    description: "Concept DOI representing all versions of wearscreen on Zenodo"
 keywords:
   - wearable biomarkers
   - digital medicine
