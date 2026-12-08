@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Wu
     given-names: Tingxin
+    orcid: "https://orcid.org/0009-0008-7636-9783"
     affiliation: "Department of Cardiothoracic Surgery, Shanghai Children's Medical Center, School of Medicine, Shanghai Jiao Tong University, Shanghai, China"
   - family-names: Xiao
     given-names: Tiefeng
@@ -12,6 +13,7 @@ authors:
     affiliation: "Independent researcher, Shanghai, China"
   - family-names: Zhu
     given-names: Zhongqun
+    orcid: "https://orcid.org/0009-0002-1236-1201"
     affiliation: "Department of Cardiothoracic Surgery, Shanghai Children's Medical Center, School of Medicine, Shanghai Jiao Tong University, Shanghai, China"
 version: 1.0.0
 date-released: "2026-12-06"
@@ -35,9 +37,11 @@ preferred-citation:
   authors:
     - family-names: Wu
       given-names: Tingxin
+      orcid: "https://orcid.org/0009-0008-7636-9783"
     - family-names: Xiao
       given-names: Tiefeng
       orcid: "https://orcid.org/0009-0005-6163-3324"
     - family-names: Zhu
       given-names: Zhongqun
+      orcid: "https://orcid.org/0009-0002-1236-1201"
   year: 2026
