@@ -137,9 +137,9 @@ In the accompanying study repository (`code/`), every numerical result, table, a
 | Study pillar | Scripts (`code/`) | Inputs & runtime | Outputs |
 | :--- | :--- | :--- | :--- |
 | **1. Package self-test & latency** | `package/tests/`, `package/examples/` | Zero personal data (~5 s) | Unit tests, synthetic demo, CPU/memory benchmarks |
-| **2. Simulation benchmark (ADEMP)** | `simulation.py`, `simulation_npj.py`, `simfigures_npj.py`, `fig1_npj.py` | Zero personal data (~4 min) | **Fig. 1**, **Fig. 6**, Supplementary Note 1 |
-| **3. External Fitbit validation** | `pmdata_replication.py`, `pmdata_figure.py` | Public PMData (`https://osf.io/vx4bk`; ~5 s) | **Fig. 7**, Supplementary Note 2 |
-| **4. Discovery audit** | `extract.py`, `analysis.py`, `figures.py`, `tables.py` | Local Apple Health `export.xml` + Open-Meteo ERA5 (~90 s; raw personal export not distributed) | **Fig. 2–5**, **Tables 1–4**, Supplementary Figs. 1–2 |
+| **2. Simulation benchmark (ADEMP)** | `simulation.py`, `simulation_npj.py`, `simfigures_npj.py`, `fig1_npj.py` | Zero personal data (~4 min) | **Fig. 1**, **Fig. 6**, Supplementary Note 2 |
+| **3. External Fitbit validation** | `pmdata_replication.py`, `pmdata_figure.py` | Public PMData (`https://osf.io/vx4bk`; ~5 s) | **Fig. 7**, Supplementary Note 3 |
+| **4. Discovery audit** | `extract.py`, `analysis.py`, `figures.py`, `tables.py` | Local Apple Health `export.xml` + Open-Meteo ERA5 (~90 s; raw personal export not distributed) | **Fig. 2–5**, **Tables 1–4**, Supplementary Note 1 (Supplementary Figs. 1–2) |
 
 ---
 

@@ -139,9 +139,9 @@ print(audit["logistic_models"]["plus_full_activity"]["share_of_log_or_removed"])
 | 研究支柱 | 对应脚本 | 输入数据与耗时 | 产出图表 |
 | :--- | :--- | :--- | :--- |
 | **1. 工具包自验与耗时基准** | `tests/`、`examples/` | 零个人数据（约 5 秒） | 单元测试、合成演示、单核耗时与内存 |
-| **2. 校准模拟对标（ADEMP）** | `code/simulation.py`、`simulation_npj.py`、`simfigures_npj.py`、`fig1_npj.py` | 零个人数据（约 4 分钟） | **Fig. 1**、**Fig. 6**、Supplementary Note 1 |
-| **3. Fitbit 外部队列验证** | `code/pmdata_replication.py`、`pmdata_figure.py` | 公开数据集 PMData（`https://osf.io/vx4bk`，约 5 秒） | **Fig. 7**、Supplementary Note 2 |
-| **4. 7.5 年发现集审计** | `code/extract.py`、`analysis.py`、`figures.py`、`tables.py` | 本地 Apple Health `export.xml` + Open-Meteo ERA5（约 90 秒；原始个人数据不对外分发） | **Fig. 2–5**、**Tables 1–4**、Supplementary Figs. 1–2 |
+| **2. 校准模拟对标（ADEMP）** | `code/simulation.py`、`simulation_npj.py`、`simfigures_npj.py`、`fig1_npj.py` | 零个人数据（约 4 分钟） | **Fig. 1**、**Fig. 6**、Supplementary Note 2 |
+| **3. Fitbit 外部队列验证** | `code/pmdata_replication.py`、`pmdata_figure.py` | 公开数据集 PMData（`https://osf.io/vx4bk`，约 5 秒） | **Fig. 7**、Supplementary Note 3 |
+| **4. 7.5 年发现集审计** | `code/extract.py`、`analysis.py`、`figures.py`、`tables.py` | 本地 Apple Health `export.xml` + Open-Meteo ERA5（约 90 秒；原始个人数据不对外分发） | **Fig. 2–5**、**Tables 1–4**、Supplementary Note 1 (Supplementary Figs. 1–2) |
 
 ---
 

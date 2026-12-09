@@ -25,7 +25,10 @@ BLUE, ORANGE, AQUA, GOLD = "#2a78d6", "#eb6834", "#1baf7a", "#d49b1a"
 INK, INK2, MUTED, GRID = "#0b0b0b", "#4a4946", "#8a8984", "#e6e5e1"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.size": 8.0,
     "axes.edgecolor": MUTED,
     "axes.labelcolor": INK2,
