@@ -1,8 +1,8 @@
-"""Upgraded simulation & commercial-heuristic benchmark for npj Digital Medicine submission.
+"""Upgraded simulation & commercial-heuristic benchmark for benchmark Digital Medicine submission.
 
 Usage:
-  Full run (~4 min):   python3 code/simulation_npj.py output/simulation.json output
-  Incremental Tier-A:  python3 code/simulation_npj.py output/simulation.json output --update-tier-a
+  Full run (~4 min):   python3 code/simulation_benchmark.py output/simulation.json output
+  Incremental Tier-A:  python3 code/simulation_benchmark.py output/simulation.json output --update-tier-a
 """
 from __future__ import annotations
 
@@ -588,7 +588,7 @@ def exp_G_discovery_audit(outdir: str, prev: dict | None = None):
 
 
 def main(base_sim_json, outdir):
-    out_path = pathlib.Path(outdir) / 'simulation_npj.json'
+    out_path = pathlib.Path(outdir) / 'simulation_benchmark.json'
     if UPDATE_TIER_A and out_path.exists():
         out = json.load(open(out_path))
         base = json.load(open(base_sim_json))
@@ -606,11 +606,7 @@ def main(base_sim_json, outdir):
     out['G_discovery_app_audit'] = exp_G_discovery_audit(outdir, out.get('G_discovery_app_audit'))
 
     # Attach standalone wearscreen latency benchmark
-    _repo_root = pathlib.Path(__file__).resolve().parent.parent
-    for _cand in (_repo_root / 'package', _repo_root):
-        if (_cand / 'examples').is_dir():
-            sys.path.insert(0, str(_cand))
-            break
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'package'))
     from examples.benchmark_latency import run_benchmark
     out['H_latency_benchmark'] = run_benchmark(reps=20)
     print('H_latency_benchmark:', json.dumps(out['H_latency_benchmark'], indent=1), flush=True)

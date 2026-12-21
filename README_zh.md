@@ -9,10 +9,10 @@
 
 `wearscreen` 是一个轻量级、仅依赖 NumPy / SciPy 的开源 Python 工具包，配套论文：
 
-> **Separating signal from artefact in longitudinal wearable biomarkers through within-person screening**（通过个人内筛查从长期智能手表指标中剥离真实信号与假象）  
+> **Separating Signal From Artifact in Longitudinal Consumer Wearable Data With wearscreen: Simulation and Validation Study**（使用 wearscreen 分离纵向消费级可穿戴数据中的信号与伪影：模拟与验证研究）  
 > 吴霆鑫（Tingxin Wu），肖铁峰（Tiefeng Xiao），祝忠群（Zhongqun Zhu）
 
-直接拿智能手表的每日原始指标两两算相关性，在真实长期记录中会产生极高的假阳性率（50%–80%），罪魁祸首包括季节与体能慢漂移、更换手表/系统升级跳变、多重检验通胀、静止触发式传感器的机会式采样，以及指标定义本身的重合。`wearscreen` 实现了一套快速的**六步个人内筛查流水线**（与论文 **Fig. 1e** 严格 1:1 对应）：
+直接拿智能手表的每日原始指标两两算相关性，在真实长期记录中会产生极高的假阳性率（50%–80%），罪魁祸首包括季节与体能慢漂移、更换手表/系统升级跳变、多重检验通胀、静止触发式传感器的机会式采样，以及指标定义本身的重合。`wearscreen` 实现了一套快速的**六步个人内筛查流水线**（与论文 **Figure 1E** 严格 1:1 对应）：
 
 1. **滑动个人基线（`rolling_zscore` + `monthly_shift_screen`）**——将每天的数值相对本人前 30 个日历天换算为个人内 z 分数，吸收季节漂移与换表断层；同时配套月度中位数绝对偏差（MAD）偏移检测，避免漏掉真实的数月级生理改善。
 2. **秩偏相关与混杂控制（`rank_partial_corr`）**——对秩变换后的配对序列扣除星期几作息、当日步数（`steps`），并在检验次日滞后（$X_d \to Y_{d+1}$）时额外控制结果指标的当日基线（$Y_d$）。
@@ -113,7 +113,7 @@ events = monthly_shift_screen(dates, daily_rhr_values)
 # 连续 >= 3 个月触发稳健 z 偏移阈值可作为持续生理变化信号
 ```
 
-### 4. 第 6 步：单次读数级机会式采样上下文审计（对应论文 Fig. 4）
+### 4. 第 6 步：单次读数级机会式采样上下文审计（对应论文 Figure 5）
 ```python
 from wearscreen import audit_reading_context
 
@@ -139,9 +139,9 @@ print(audit["logistic_models"]["plus_full_activity"]["share_of_log_or_removed"])
 | 研究支柱 | 对应脚本 | 输入数据与耗时 | 产出图表 |
 | :--- | :--- | :--- | :--- |
 | **1. 工具包自验与耗时基准** | `tests/`、`examples/` | 零个人数据（约 5 秒） | 单元测试、合成演示、单核耗时与内存 |
-| **2. 校准模拟对标（ADEMP）** | `code/simulation.py`、`simulation_npj.py`、`simfigures_npj.py`、`fig1_npj.py` | 零个人数据（约 4 分钟） | **Fig. 1**、**Fig. 6**、Supplementary Note 2 |
-| **3. Fitbit 外部队列验证** | `code/pmdata_replication.py`、`pmdata_figure.py` | 公开数据集 PMData（`https://osf.io/vx4bk`，约 5 秒） | **Fig. 7**、Supplementary Note 3 |
-| **4. 7.5 年发现集审计** | `code/extract.py`、`analysis.py`、`figures.py`、`tables.py` | 本地 Apple Health `export.xml` + Open-Meteo ERA5（约 90 秒；原始个人数据不对外分发） | **Fig. 2–5**、**Tables 1–4**、Supplementary Note 1 (Supplementary Figs. 1–2) |
+| **2. 核心与扩展模拟（ADEMP）** | `code/simulation.py`、`simulation_benchmark.py`、`simulation_extensions.py`、`sensitivity_checks.py` | 零个人数据（约 5 分钟） | **Figure 1**、**Figure 2**、**Table 1**、附录 Section 1（**Figure S1**） |
+| **3. 双公开 Fitbit 队列验证（N=87）** | `code/pmdata_replication.py`、`lifesnaps_replication.py` | 公开数据集 PMData（`https://osf.io/vx4bk`）与 LifeSnaps（`10.5281/zenodo.7229547`，共约 11 秒） | **Figure 3**、**Table 2**、附录 Section 2 与 **Figure S6** |
+| **4. 7.5 年 Apple Watch 开发记录** | `code/extract.py`、`analysis.py`、`sensitivity_checks.py`、`fig_manuscript.py`、`figures.py`、`tables.py` | 本地 Apple Health `export.xml` + Open-Meteo ERA5（约 90 秒；原始个人数据不对外分发） | **Figures 4–5**、**Tables 3–4**、附录 Sections 3–4（**Figures S2–S5**、**Tables S9–S12**） |
 
 ---
 
@@ -149,7 +149,7 @@ print(audit["logistic_models"]["plus_full_activity"]["share_of_log_or_removed"])
 
 如在研究中使用了 `wearscreen`，请引用配套论文及软件存档版本（详见 [`CITATION.cff`](CITATION.cff)）：
 
-> Wu, T., Xiao, T. & Zhu, Z. Separating signal from artefact in longitudinal wearable biomarkers through within-person screening. (2026).
+> Wu, T., Xiao, T. & Zhu, Z. Separating Signal From Artifact in Longitudinal Consumer Wearable Data With wearscreen: Simulation and Validation Study. (2026).
 
 ## 开源许可
 
