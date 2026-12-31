@@ -148,7 +148,7 @@ In the accompanying study repository (`code/`), every numerical result, table, a
 
 If you use `wearscreen` in your research, please cite the accompanying manuscript and archived software release (see [`CITATION.cff`](CITATION.cff)):
 
-> Wu, T., Xiao, T. & Zhu, Z. Separating signal from artifact in intensive longitudinal wearable data: a simulation benchmark and empirical validation of the wearscreen screening framework. Manuscript submitted (2026).
+> Wu, T., Xiao, T., Chen, H., Zhu, Z. & Zhang, H. Separating signal from artifact in intensive longitudinal wearable data: a simulation benchmark and empirical validation of the wearscreen screening framework. Manuscript submitted (2026).
 
 ## License
 
