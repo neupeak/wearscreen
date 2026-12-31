@@ -9,7 +9,7 @@
 
 `wearscreen` is a lightweight, NumPy/SciPy-only Python toolkit accompanying the manuscript:
 
-> **Separating Signal From Artifact in Longitudinal Consumer Wearable Data With wearscreen: Simulation and Validation Study**  
+> **Separating signal from artifact in intensive longitudinal wearable data: a simulation benchmark and empirical validation of the wearscreen screening framework**  
 > Tingxin Wu, Tiefeng Xiao, Zhongqun Zhu
 
 Directly correlating daily smartwatch metrics produces high false-positive rates (50%–80% in realistic records) through seasonal drift, watch upgrades, multiplicity, opportunistic sampling, and definitional overlap. `wearscreen` implements a fast **six-step within-person screening pipeline** (matching **Figure 1E** of the manuscript):
@@ -137,9 +137,10 @@ In the accompanying study repository (`code/`), every numerical result, table, a
 | Study pillar | Scripts (`code/`) | Inputs & runtime | Outputs |
 | :--- | :--- | :--- | :--- |
 | **1. Package self-test & latency** | `tests/`, `examples/` | Zero personal data (~5 s) | Unit tests, synthetic demo, CPU/memory benchmarks |
-| **2. Core & extended simulations (ADEMP)** | `simulation.py`, `simulation_benchmark.py`, `simulation_extensions.py`, `sensitivity_checks.py` | Zero personal data (~5 min) | **Figure 1**, **Figure 2**, **Table 1**, Appendix Section 1 (**Figure S1**) |
-| **3. Dual-cohort Fitbit validation (N=87)** | `pmdata_replication.py`, `lifesnaps_replication.py` | Public PMData (`https://osf.io/vx4bk`) & LifeSnaps (`10.5281/zenodo.7229547`; ~11 s total) | **Figure 3**, **Table 2**, Appendix Section 2 & **Figure S6** |
-| **4. 7.5-year Apple Watch development record** | `extract.py`, `analysis.py`, `sensitivity_checks.py`, `fig_manuscript.py`, `figures.py`, `tables.py` | Local Apple Health `export.xml` + Open-Meteo ERA5 (~90 s; raw personal export not distributed) | **Figures 4–5**, **Tables 3–4**, Appendix Sections 3–4 (**Figures S2–S5**, **Tables S9–S12**) |
+| **2. Core & extended simulations (ADEMP)** | `simulation.py`, `simulation_benchmark.py`, `simulation_extensions.py`, `sensitivity_checks.py` | Zero personal data (~5 min) | **Fig. 1**, **Fig. 2**, **Tables 1–2**, Additional file 1 Section 1 (**Fig. S1**) |
+| **2b. REML mixed-model validation (optional)** | `lmm_reml_validation.py` (requires `statsmodels>=0.14`) | Zero personal data (~2.5 min) | REML refits of the Extension 1B mixed-model comparators on identical cohorts (Additional file 1 **Table S5b**) |
+| **3. Dual-cohort Fitbit validation (N=87)** | `pmdata_replication.py`, `lifesnaps_replication.py` | Public PMData (`https://osf.io/vx4bk`) & LifeSnaps (`10.5281/zenodo.7229547`; ~11 s total) | **Fig. 3**, **Table 3**, Additional file 1 Section 2 & **Fig. S6** |
+| **4. 7.5-year Apple Watch development record** | `extract.py`, `analysis.py`, `sensitivity_checks.py`, `fig_manuscript.py`, `figures.py`, `tables.py` | Local Apple Health `export.xml` + Open-Meteo ERA5 (~90 s; raw personal export not distributed) | **Figs. 4–5**, **Tables 4–5**, Additional file 1 Sections 3–4 (**Figs. S2–S5**, **Tables S9–S12**) |
 
 ---
 
@@ -147,7 +148,7 @@ In the accompanying study repository (`code/`), every numerical result, table, a
 
 If you use `wearscreen` in your research, please cite the accompanying manuscript and archived software release (see [`CITATION.cff`](CITATION.cff)):
 
-> Wu, T., Xiao, T. & Zhu, Z. Separating Signal From Artifact in Longitudinal Consumer Wearable Data With wearscreen: Simulation and Validation Study. (2026).
+> Wu, T., Xiao, T. & Zhu, Z. Separating signal from artifact in intensive longitudinal wearable data: a simulation benchmark and empirical validation of the wearscreen screening framework. Manuscript submitted (2026).
 
 ## License
 

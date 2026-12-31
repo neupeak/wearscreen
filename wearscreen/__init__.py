@@ -28,7 +28,7 @@ from .presets import (
 )
 from .synthetic import simulate_wearable_record
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __all__ = [
     "rolling_zscore",
     "rank_partial_corr",

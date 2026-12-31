@@ -1,13 +1,13 @@
-"""Generate updated & new figures for the JMIR mHealth and uHealth Original Paper submission.
+"""Generate the main and supplementary manuscript figures (Figs. 1-5, Figs. S1-S6).
 
 Usage (from doc/paper):
     python3 code/fig_manuscript.py output
 
 Produces (300 dpi PNG + vector Type-42 Arial PDF):
   1. output/fig1_overview_jmir.*       — Updated 2-tier overview reflecting dual-cohort N=87 & LMM/MNAR extensions
-  2. output/fig5_simulation_jmir.*     — 4-panel ADEMP simulation benchmark (American English + JMIR P-style)
+  2. output/fig5_simulation_jmir.*     — 4-panel ADEMP simulation benchmark (American English, P-value style)
   3. output/fig6_dual_cohort_jmir.*    — 3-panel dual-cohort cross-device validation (PMData N=16 + LifeSnaps N=71)
-  4. output/figS4_sim_extensions_jmir.* — 3-panel Multimedia Appendix figure (LMM vs wearscreen, MNAR, Window sweep)
+  4. output/figS4_sim_extensions_jmir.* — 3-panel Additional file 1 figure (LMM vs wearscreen, MNAR, Window sweep)
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def save_both(fig, stem):
 
 
 # ==============================================================================
-# 1. Figure 1: Overview & Six-Step wearscreen Pipeline (JMIR edition)
+# 1. Figure 1: Overview & Six-Step wearscreen Pipeline 
 # ==============================================================================
 def make_fig1():
     fig = plt.figure(figsize=(9.5, 5.85))
@@ -213,7 +213,7 @@ def make_fig1():
 
 
 # ==============================================================================
-# 2. Figure 5: ADEMP Simulation Benchmark (American English + JMIR P-style)
+# 2. Figure 5: ADEMP Simulation Benchmark (American English, P-value style)
 # ==============================================================================
 def make_fig5():
     fig, ax = plt.subplots(2, 2, figsize=(7.7, 5.85))
@@ -448,7 +448,7 @@ def _weekend_panel(ax_c, title):
 
 
 # ==============================================================================
-# 4. Multimedia Appendix Figure S4: LMM, MNAR, and Window Sensitivity Extensions
+# 4. Additional file 1 Figure S4: LMM, MNAR, and Window Sensitivity Extensions
 # ==============================================================================
 def make_figS4():
     fig, ax = plt.subplots(1, 3, figsize=(10.2, 3.35))
@@ -537,7 +537,7 @@ def _rounded_bars(ax, x, h, color, width=0.62, err=None):
 
 
 def make_harmonized_discovery_figs():
-    """Rebuild discovery & appendix multi-panel figures with consistent uppercase A/B/C and JMIR P-style."""
+    """Rebuild discovery & appendix multi-panel figures with consistent uppercase A/B/C and P-value style."""
     import datetime as dt
     import math
     import matplotlib.ticker as mticker
@@ -578,7 +578,7 @@ def make_harmonized_discovery_figs():
     axs[0].yaxis.set_major_formatter(mticker.PercentFormatter(1.0))
     fig.tight_layout(); save_both(fig, "fig4_reading_context_jmir")
 
-    # Figure 6 (noise -> resting HR): uppercase A/B + JMIR P ≥ .05
+    # Figure 6 (noise -> resting HR): uppercase A/B + P ≥ .05
     N = F["noise_rhr"]; nr = R["noise_rhr"]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw=dict(width_ratios=[1.25, 1]))
     sz = N["steps_z"]; qs = np.quantile(sz, [1 / 3, 2 / 3])
@@ -608,7 +608,7 @@ def make_harmonized_discovery_figs():
     axs[1].plot([], [], "o", color=INK2, mfc="white", label="open = P≥.05"); axs[1].legend(fontsize=7, loc="lower left")
     fig.tight_layout(); save_both(fig, "fig5_noise_rhr_jmir")
 
-    # Appendix Figure S2 (weather null): JMIR P=.22 style
+    # Appendix Figure S2 (weather null): P=.22 style
     fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.2), sharey=True)
     labels = [("A  Max temp ≥ 33 °C", "tmax_ge_33"), ("B  ≥ 5 °C colder than prior 30 d", "colder_5_than_prior30"), ("C  ≥ 30 °C and humidity ≥ 70%", "hot30_humid70")]
     for ax, (lab, g) in zip(axs, labels):
